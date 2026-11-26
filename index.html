@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EhabFlix - التشغيل السريع</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Tahoma, system-ui, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #7c2d12 100%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: rgba(15, 23, 42, .85);
+    border: 1px solid rgba(251, 146, 60, .35);
+    border-radius: 20px;
+    padding: 40px 36px;
+    width: 100%; max-width: 460px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.5);
+    text-align: center;
+  }
+  .logo { font-size: 44px; }
+  h1 { color: #fdba74; font-size: 30px; margin: 10px 0 4px; }
+  .sub { color: #94a3b8; font-size: 14px; margin-bottom: 30px; }
+  .btn {
+    display: flex; align-items: center; gap: 14px;
+    width: 100%;
+    background: linear-gradient(90deg, #ea580c, #f59e0b);
+    color: #fff; text-decoration: none;
+    border-radius: 14px;
+    padding: 18px 20px;
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 14px;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 8px 20px rgba(234, 88, 12, .35);
+    position: relative;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(234, 88, 12, .5); }
+  .btn.manager { background: linear-gradient(90deg, #b91c1c, #ea580c); box-shadow: 0 8px 20px rgba(185, 28, 28, .35); }
+  .btn .icon { font-size: 26px; }
+  .btn small { display: block; font-weight: 400; font-size: 12px; opacity: .85; direction: ltr; text-align: right; }
+  .del {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,.15); border: none; color: #fff;
+    width: 28px; height: 28px; border-radius: 8px;
+    font-size: 15px; cursor: pointer; line-height: 1;
+  }
+  .del:hover { background: #dc2626; }
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 26px 0 18px;
+    color: #94a3b8; font-size: 13px; font-weight: 700;
+  }
+  .divider::before, .divider::after {
+    content: ""; flex: 1; height: 1px;
+    background: rgba(148, 163, 184, .35);
+  }
+  .ext {
+    display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+    width: 100%;
+    background: linear-gradient(90deg, #0e7490, #0891b2);
+    color: #fff; text-decoration: none;
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-size: 16px; font-weight: 700;
+    margin-bottom: 12px;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 8px 20px rgba(8, 145, 178, .3);
+    position: relative;
+  }
+  .ext:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(8, 145, 178, .45); }
+  .ext .icon { font-size: 22px; }
+  .ext small { display: block; font-weight: 400; font-size: 11px; opacity: .85; direction: ltr; text-align: right; }
+  .addform { display: none; margin-bottom: 14px; text-align: right; }
+  .addform input {
+    width: 100%; margin-bottom: 10px;
+    background: rgba(255,255,255,.08); color: #fff;
+    border: 1px solid rgba(253, 186, 116, .4);
+    border-radius: 10px; padding: 11px 14px; font-size: 14px;
+    font-family: inherit;
+  }
+  .addform input::placeholder { color: #94a3b8; }
+  .addform input:focus { outline: none; border-color: #f59e0b; }
+  .addbtns { display: flex; gap: 10px; }
+  .addbtns button {
+    flex: 1; border: none; border-radius: 10px;
+    padding: 11px; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .save { background: linear-gradient(90deg, #0e7490, #0891b2); color: #fff; }
+  .cancel { background: transparent; color: #94a3b8; border: 1px solid rgba(148,163,184,.4) !important; }
+  .addlink {
+    display: block; width: 100%;
+    background: transparent; color: #0891b2;
+    border: 2px dashed rgba(8, 145, 178, .5);
+    border-radius: 14px; padding: 13px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: inherit;
+    transition: background .15s;
+  }
+  .addlink:hover { background: rgba(8, 145, 178, .12); }
+  .empty { color: #64748b; font-size: 13px; margin-bottom: 12px; }
+  .footer { color: #64748b; font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">🎬</div>
+    <h1>EhabFlix Pro</h1>
+    <div class="sub">برنامج التشغيل السريع — النسخة V 15.2</div>
+
+    <a class="btn manager" href="https://ehabflix-manager.ehabflix4.workers.dev/" target="_blank" rel="noopener">
+      <span class="icon">👑</span>
+      <span>لوحة المدير
+        <small>ehabflix-manager.ehabflix4.workers.dev</small>
+      </span>
+    </a>
+
+    <a class="btn" href="https://ehabflix2.ehabflix4.workers.dev/" target="_blank" rel="noopener">
+      <span class="icon">🏭</span>
+      <span>فرع Flix 2
+        <small>ehabflix2.ehabflix4.workers.dev</small>
+      </span>
+    </a>
+
+    <div class="divider">⭐ لينكاتي المهمة</div>
+
+    <div id="linksList"></div>
+
+    <div class="addform" id="addForm">
+      <input type="text" id="linkName" placeholder="اسم اللينك (مثال: موقع الموردين)" />
+      <input type="url" id="linkUrl" placeholder="https://..." dir="ltr" />
+      <div class="addbtns">
+        <button class="save" onclick="saveLink()">💾 حفظ</button>
+        <button class="cancel" onclick="toggleForm(false)">إلغاء</button>
+      </div>
+    </div>
+
+    <button class="addlink" id="addBtn" onclick="toggleForm(true)">➕ أضف لينك جديد</button>
+
+    <div class="footer">اللينكات بتتحفظ في المتصفح على الجهاز ده — احفظ الصفحة وافتحها في أي وقت</div>
+  </main>
+
+<script>
+  var KEY = "ehabflix_my_links";
+  var BUILTIN = [
+    { name: "GitHub Projects", url: "https://github.com/ehab917/treatmentt-app/projects", icon: "📋" },
+    { name: "حساب GitHub", url: "https://github.com/ehab917", icon: "🐙" },
+    { name: "Cloudflare Workers", url: "https://dash.cloudflare.com/01badd63eea7c120ee395a945f9f7ecf/workers-and-pages", icon: "☁️" },
+    { name: "Firebase Console", url: "https://console.firebase.google.com/", icon: "🔥" }
+  ];
+
+  function getLinks() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || BUILTIN; }
+    catch (e) { return BUILTIN; }
+  }
+
+  function setLinks(links) {
+    localStorage.setItem(KEY, JSON.stringify(links));
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function render() {
+    var links = getLinks();
+    var box = document.getElementById("linksList");
+    if (!links.length) {
+      box.innerHTML = '<div class="empty">مفيش لينكات — دوس "أضف لينك جديد" وهتحفظ في المتصفح</div>';
+    } else {
+      box.innerHTML = links.map(function (l, i) {
+        return '<a class="ext" href="' + esc(l.url) + '" target="_blank" rel="noopener">' +
+          '<span class="icon">' + esc(l.icon || "🔗") + '</span>' +
+          '<span>' + esc(l.name) + '<small>' + esc(String(l.url).replace(/^https?:\/\//, "")) + '</small></span>' +
+          '<button class="del" title="حذف اللينك" onclick="event.preventDefault();event.stopPropagation();delLink(' + i + ')">✕</button>' +
+          '</a>';
+      }).join("");
+    }
+  }
+
+  function toggleForm(show) {
+    document.getElementById("addForm").style.display = show ? "block" : "none";
+    document.getElementById("addBtn").style.display = show ? "none" : "block";
+    if (show) document.getElementById("linkName").focus();
+  }
+
+  function saveLink() {
+    var name = document.getElementById("linkName").value.trim();
+    var url = document.getElementById("linkUrl").value.trim();
+    if (!name || !url) { alert("اكتب اسم اللينك ولينك الموقع الاول"); return; }
+    if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+    var links = getLinks();
+    links.push({ name: name, url: url, icon: "🔗" });
+    setLinks(links);
+    document.getElementById("linkName").value = "";
+    document.getElementById("linkUrl").value = "";
+    toggleForm(false);
+    render();
+  }
+
+  function delLink(i) {
+    if (!confirm("تحب تحذف اللينك ده؟ (تقدر ترجّعه لو مسحت كل اللينكات بتعمل Reset للمتصفح بتاع الصفحة)")) return;
+    var links = getLinks();
+    links.splice(i, 1);
+    setLinks(links);
+    render();
+  }
+
+  document.getElementById("linkUrl").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") saveLink();
+  });
+
+  render();
+</script>
+</body>
+</html>
